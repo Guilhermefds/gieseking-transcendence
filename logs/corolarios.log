@@ -1,0 +1,9 @@
+inicio 19:40:44
+ℹ [8597/8598] Replayed Gieseking.Transcendente
+info: Gieseking/Transcendente.lean:167:0: 'Gieseking.G_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8598/8598] Built Gieseking.Corolarios (6.2s)
+info: Gieseking/Corolarios.lean:191:0: 'Gieseking.Catalan_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Gieseking/Corolarios.lean:192:0: 'Gieseking.L3_Catalan_independentes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8598 jobs).
+saida=0
+fim 19:41:06
