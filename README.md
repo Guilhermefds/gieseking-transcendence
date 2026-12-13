@@ -1,18 +1,30 @@
-# Gieseking's constant is transcendental (Lean 4)
+# Strong evidence that Gieseking's constant is transcendental (Lean 4)
 
 Guilherme Ferreira da Silva, plano de inflexão (independent), 13 December 2026.
 
-This repository contains Lean 4 proofs that
+## Status: not an established theorem
 
-- **Gieseking's constant** G = Cl₂(π/3) = (3√3/4) L(2, χ₋₃) = 1.0149416064… is transcendental;
-- **Catalan's constant** K = L(2, χ₋₄) = 0.9159655941… is transcendental (OpenAI's library already states this; see below);
-- L(2, χ₋₃) and K are algebraically independent over ℚ.
+This repository does **not** claim that the transcendence of Gieseking's constant is proved in the usual mathematical sense. It contains a machine-checked Lean 4 derivation of that statement from a theorem in OpenAI's Lean library. That theorem has a formal proof that compiles. But no human-readable proof of it has been published, and no mathematician has checked it. What follows is **strong evidence** that Gieseking's constant is transcendental. It is not a result accepted by the mathematical community.
 
-All three are corollaries of the theorem `DirichletOverOne.assembled` in OpenAI's Lean library ([github.com/openai/math](https://github.com/openai/math), commit `0a7d702ba75db81ba09de7600adeefcd637588c1`, 12 December 2026). That theorem says that the Dirichlet L-values L(n, χ), for n ≥ 2 and χ primitive with χ(−1) = (−1)^(n−1), are algebraically independent over a field F₁ with ℚ̄ ⊆ F₁ ⊆ ℂ. The general theorem and its formal proof are OpenAI's. Their library does not mention Gieseking's constant. It does name Catalan's constant: it defines its index (`DLIndex.catalan`, in `MixedTate/Dirichlet/Index.lean`), and the theorem `DirichletBounds.assembled` (`Proofs/JointPeriods.lean`) gives a transcendence measure for it and for every value of the family. That theorem is not part of the chain built here. Our `Catalan_transcendental` derives the transcendence of K from `DirichletOverOne.assembled`, by the same route as for G. We found no written proof of OpenAI's theorem in the twelve manuscripts released with the library. A note with the details is forthcoming on Zenodo.
+Gieseking's constant is G = Cl₂(π/3) = (3√3/4) L(2, χ₋₃) = 1.0149416064…, the volume of the regular ideal tetrahedron in hyperbolic space and of the Gieseking manifold.
 
-## Result
+## The evidence
 
-The proofs were built on a rented Google Cloud machine, outside OpenAI, with Lean v4.34.1 (the toolchain of OpenAI's library) and the official Mathlib at commit `d13f23b723b8a846827a245b89c10fc7d3f11612` (the version OpenAI's library pins). None of the patches in OpenAI's `lean/patches` folder was applied: the proof needs only Mathlib. The output of `#print axioms` (`logs/final.log`):
+- **A formal proof of the underlying theorem exists.** OpenAI's Lean library ([github.com/openai/math](https://github.com/openai/math), commit `0a7d702ba75db81ba09de7600adeefcd637588c1`, 12 December 2026) contains the theorem `DirichletOverOne.assembled`. It says that the Dirichlet L-values L(n, χ), for n ≥ 2 and χ primitive with χ(−1) = (−1)^(n−1), are algebraically independent over a field F₁ with ℚ̄ ⊆ F₁ ⊆ ℂ. L(2, χ₋₃) is one of these values. OpenAI's library does not mention Gieseking's constant.
+- **That proof compiles outside OpenAI, in three independent builds:**
+  - this repository: a rented Google Cloud machine, with only the part of the library the proof needs;
+  - Carlo Perassi ([openai-schanuel-build-check](https://github.com/carlok/openai-schanuel-build-check));
+  - Andrew Sutherland, MIT ([math.mit.edu/~drew/schanuel](https://math.mit.edu/~drew/schanuel)). This is the strongest check. He rechecked OpenAI's Schanuel challenges with several independent kernels, on a set of modules that contains every OpenAI module used here.
+- **Our three corollaries depend only on the three standard axioms** of Lean and Mathlib: `propext`, `Classical.choice` and `Quot.sound`. There is no `sorry` and no other axiom.
+- **The statements use only Mathlib definitions and explicit series.** To read them, one does not need OpenAI's definitions.
+
+## What could still be wrong
+
+- **The mathematics of OpenAI's theorem has not been reviewed by anyone outside OpenAI.** A formal proof that compiles is strong evidence, not a substitute for that review.
+- A formal proof is only as reliable as Lean's kernel and toolchain. Independent kernels, such as those in Sutherland's check, make an undetected kernel error unlikely, but not impossible.
+- Our build checks that the released source of this part of the library is complete, compiles, and depends only on the standard axioms. It is not an independent proof of OpenAI's theorem.
+
+## The output of `#print axioms` (`logs/final.log`)
 
 ```
 'Gieseking.G_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -20,9 +32,9 @@ The proofs were built on a rented Google Cloud machine, outside OpenAI, with Lea
 'Gieseking.L3_Catalan_independentes' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-These are the three standard axioms of Lean and Mathlib: no `sorry` and no other axiom.
+The build used Lean v4.34.1 (the toolchain of OpenAI's library) and the official Mathlib at commit `d13f23b723b8a846827a245b89c10fc7d3f11612` (the version OpenAI's library pins). None of the patches in OpenAI's `lean/patches` folder was applied: the proof needs only Mathlib.
 
-## What is proved
+## What the Lean files derive from OpenAI's theorem
 
 | Lean theorem | statement | file |
 |---|---|---|
@@ -30,11 +42,9 @@ These are the three standard axioms of Lean and Mathlib: no `sorry` and no other
 | `Gieseking.Catalan_transcendental` | `Transcendental ℤ Catalan.K`, where `K = ∑' n, chi4 n / n ^ 2` | `lean/Gieseking/Corolarios.lean` |
 | `Gieseking.L3_Catalan_independentes` | `AlgebraicIndependent ℚ ![L3, Catalan.K]` | `lean/Gieseking/Corolarios.lean` |
 
-`chi3 n` is 1, −1, 0 for n ≡ 1, 2, 0 (mod 3), and `chi4 n` is 1, −1, 0 for n ≡ 1, 3 and n even (mod 4). The files also prove conditional versions (`K_transcendental_de`, `L3_K_independentes_de`): they assume only that the Dirichlet L-values are algebraically independent over *some* intermediate field between the algebraic numbers and ℂ. So the corollaries use nothing about OpenAI's field F₁ beyond ℚ̄ ⊆ F₁ ⊆ ℂ. That Cl₂(π/3) = (3√3/4) L(2, χ₋₃) is formalized as `G_e_Clausen` in [gieseking-lean](https://github.com/Guilhermefds/gieseking-lean).
+`chi3 n` is 1, −1, 0 for n ≡ 1, 2, 0 (mod 3). `chi4 n` is 1 for n ≡ 1 (mod 4), −1 for n ≡ 3 (mod 4), and 0 for n even. The file `Corolarios.lean` also proves conditional versions (`K_transcendental_de`, `L3_K_independentes_de`). They assume only that the Dirichlet L-values are algebraically independent over *some* intermediate field between the algebraic numbers and ℂ. The identity Cl₂(π/3) = (3√3/4) L(2, χ₋₃) is formalized as `G_e_Clausen` in [gieseking-lean](https://github.com/Guilhermefds/gieseking-lean).
 
-## What this does and does not show
-
-The corollaries are machine-checked consequences of OpenAI's formal theorem, and that theorem's formal proof, restricted to what the corollaries use, compiles on hardware independent of OpenAI with only the standard axioms. This is not a human-verified proof of OpenAI's theorem. The result rests on the Lean kernel, on the Mathlib definitions involved (`LSeries`, `DirichletCharacter`, `IsPrimitive`, `IntermediateField`, `AlgebraicIndependent`, `Transcendental`), on the definition of OpenAI's index type `DLIndex` (in `MixedTate/Dirichlet/Index.lean`), and on this build.
+Catalan's constant is OpenAI's case, not ours. Their library already names it (`DLIndex.catalan`, in `MixedTate/Dirichlet/Index.lean`). Its theorem `DirichletBounds.assembled` (`Proofs/JointPeriods.lean`) gives a transcendence measure for Catalan's constant and for every value of the family. Our `Catalan_transcendental` derives the transcendence of K by the same route as for G.
 
 ## Contents
 
@@ -43,17 +53,20 @@ The corollaries are machine-checked consequences of OpenAI's formal theorem, and
   - `OAIG/Montagem.lean`: 23 "assembled" theorems of OpenAI's library, copied verbatim from `Proofs/CommonPeriodFields.lean` and `Proofs/PeriodsAndApproximation.lean`. Those two files import far more than this proof needs. The file is generated by `scripts/extrair.py`.
   - `lakefile.lean`, `lean-toolchain`, `lake-manifest.json`.
 - `scripts/`:
-  - `extrair.py`: from a checkout of openai/math, copies only the modules that the proof imports (3,274 of the 11,734 in the folders used) and writes the Lean project.
+  - `extrair.py`: from a checkout of openai/math, copies only the modules the proof imports (3,274 modules) and writes the Lean project.
   - `rodar-linux.sh`: installs Lean (elan), clones openai/math at the pinned commit (sparse), extracts, downloads the Mathlib cache and builds.
   - `retomar-linux.sh`: resumes the build with fewer parallel jobs (2, then 1), so that the largest modules get the memory they need.
 - `data/fecho.txt`: the 3,274 extracted modules. `data/cadeia.txt`: the 291 assembled theorems on the way to `DirichletOverOne.assembled`.
-- `logs/build.log`: the build of the whole chain (13 December 2026), including the passes with fewer parallel jobs; it ends with `Build completed successfully (8597 jobs)`. After it, the two files of this repository were changed only in their header comments and rebuilt: `logs/final.log` is that rebuild, with the three axiom lines above, for exactly the files published here. `logs/corolarios.log` is the first build of `Corolarios.lean`.
+- `logs/`:
+  - `build.log`: the build of the whole chain (13 December 2026), including the passes with fewer parallel jobs. It ends with `Build completed successfully (8597 jobs)`.
+  - `final.log`: after that build, the two files of this repository were changed only in their header comments and rebuilt. This is that rebuild, with the three axiom lines above, for exactly the files published here.
+  - `corolarios.log`: the first build of `Corolarios.lean`.
 - `SHA256SUMS.txt`: hashes of every file.
 - File names and comments in the code are in Portuguese, the working language of the project.
 
 ## How to rebuild
 
-You need a Linux machine with **more than 128 GB of memory**. One module, `OAI/NumberTheory/Transcendence/Deep/Absolute/PPOmegaAction.lean`, needs about 150 GB with two parallel jobs.
+You need a Linux machine with **more than 128 GB of memory**. One module, `OAI/NumberTheory/Transcendence/Deep/Absolute/PPOmegaAction.lean`, needed about 150 GB with two parallel jobs (sampled). Perassi measured a peak of 177 GB on the same module.
 
 ```
 cp lean/Gieseking/Transcendente.lean lean/Gieseking/Corolarios.lean scripts/
@@ -71,4 +84,4 @@ Our code is under the MIT licence (`LICENSE`). `lean/OAIG/Montagem.lean` contain
 
 ## Use of AI tools
 
-The goal, the transcendence of Gieseking's constant, is the author's. AI agents (Claude, Anthropic, through Claude Code) working under the author's direction did the following: they noticed that OpenAI's theorem contains the case of Gieseking's constant, and they wrote the corollaries, the Lean proofs and the extraction and build scripts, and ran the build. The general theorem and its formal proof are OpenAI's. No human specialist has checked this work yet.
+The goal, the transcendence of Gieseking's constant, is the author's. AI agents (Claude, Anthropic, through Claude Code) worked under the author's direction. They noticed that OpenAI's theorem contains the case of Gieseking's constant. They wrote the corollaries, the Lean proofs and the extraction and build scripts, and they ran the build. The general theorem and its formal proof are OpenAI's. No human specialist has checked this work yet.
