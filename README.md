@@ -1,14 +1,14 @@
-# Gieseking's constant and Catalan's constant are transcendental (Lean 4)
+# Gieseking's constant is transcendental (Lean 4)
 
 Guilherme Ferreira da Silva, plano de inflexão (independent), 13 December 2026.
 
 This repository contains Lean 4 proofs that
 
 - **Gieseking's constant** G = Cl₂(π/3) = (3√3/4) L(2, χ₋₃) = 1.0149416064… is transcendental;
-- **Catalan's constant** K = L(2, χ₋₄) = 0.9159655941… is transcendental;
+- **Catalan's constant** K = L(2, χ₋₄) = 0.9159655941… is transcendental (OpenAI's library already states this; see below);
 - L(2, χ₋₃) and K are algebraically independent over ℚ.
 
-All three are corollaries of the theorem `DirichletOverOne.assembled` in OpenAI's Lean library ([github.com/openai/math](https://github.com/openai/math), commit `0a7d702ba75db81ba09de7600adeefcd637588c1`, 12 December 2026). That theorem says that the Dirichlet L-values L(n, χ), for n ≥ 2 and χ primitive with χ(−1) = (−1)^(n−1), are algebraically independent over a field F₁ with ℚ̄ ⊆ F₁ ⊆ ℂ. The general theorem and its formal proof are OpenAI's. Their library does not state these corollaries, and the manuscripts released with it do not contain a written proof of the theorem. A note with the details is forthcoming on Zenodo.
+All three are corollaries of the theorem `DirichletOverOne.assembled` in OpenAI's Lean library ([github.com/openai/math](https://github.com/openai/math), commit `0a7d702ba75db81ba09de7600adeefcd637588c1`, 12 December 2026). That theorem says that the Dirichlet L-values L(n, χ), for n ≥ 2 and χ primitive with χ(−1) = (−1)^(n−1), are algebraically independent over a field F₁ with ℚ̄ ⊆ F₁ ⊆ ℂ. The general theorem and its formal proof are OpenAI's. Their library does not mention Gieseking's constant. It does name Catalan's constant: it defines its index (`DLIndex.catalan`, in `MixedTate/Dirichlet/Index.lean`), and the theorem `DirichletBounds.assembled` (`Proofs/JointPeriods.lean`) gives a transcendence measure for it and for every value of the family. That theorem is not part of the chain built here. Our `Catalan_transcendental` derives the transcendence of K from `DirichletOverOne.assembled`, by the same route as for G. We found no written proof of OpenAI's theorem in the twelve manuscripts released with the library. A note with the details is forthcoming on Zenodo.
 
 ## Result
 
@@ -71,4 +71,4 @@ Our code is under the MIT licence (`LICENSE`). `lean/OAIG/Montagem.lean` contain
 
 ## Use of AI tools
 
-The goal, the transcendence of Gieseking's constant, is the author's. AI agents (Claude, Anthropic, through Claude Code) working under the author's direction did the following: they noticed that OpenAI's theorem contains this case, and they wrote the corollaries, the Lean proofs and the extraction and build scripts, and ran the build. The general theorem and its formal proof are OpenAI's. No human specialist has checked this work yet.
+The goal, the transcendence of Gieseking's constant, is the author's. AI agents (Claude, Anthropic, through Claude Code) working under the author's direction did the following: they noticed that OpenAI's theorem contains the case of Gieseking's constant, and they wrote the corollaries, the Lean proofs and the extraction and build scripts, and ran the build. The general theorem and its formal proof are OpenAI's. No human specialist has checked this work yet.
