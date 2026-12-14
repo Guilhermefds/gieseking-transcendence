@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Na máquina alugada (Ubuntu 24.04; root na Hetzner, usuário comum com sudo no Google): compila a prova de que o G é transcendental.
+# Na máquina alugada (Debian ou Ubuntu; root, ou usuário comum com sudo): compila a prova de que o G é transcendental.
 # Precisa, na mesma pasta: extrair.py, Transcendente.lean e (se houver) Corolarios.lean. Uso:
 #   nohup bash rodar-linux.sh > rodar.log 2>&1 &
 # O log da compilação fica em ~/lean-g/build.log; no fim, a linha dos axiomas.
@@ -9,7 +9,7 @@ AQUI="$(cd "$(dirname "$0")" && pwd)"
 TRAB="${TRABALHO:-$HOME/lean-g}"
 COMMIT="0a7d702ba75db81ba09de7600adeefcd637588c1"   # openai/math, 12/12/2026
 NUC="$(nproc)"
-FIOS="${FIOS:-$(( NUC < 12 ? NUC : 12 ))}"           # até 12 arquivos ao mesmo tempo (os maiores pedem ~15 GB)
+FIOS="${FIOS:-$(( NUC < 12 ? NUC : 12 ))}"           # LEAN_NUM_THREADS até 12: com o Lake, até 12 módulos ao mesmo tempo; um deles, o PPOmegaAction, passa de 128 GiB (veja o README)
 export DEBIAN_FRONTEND=noninteractive
 
 echo "== $(date '+%d/%m %H:%M') preparando: $NUC núcleos, $(free -g | awk '/Mem/ {print $2}') GB, $FIOS ao mesmo tempo"

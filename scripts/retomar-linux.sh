@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Na máquina alugada: espera a compilação em curso acabar e compila de novo o que faltou,
-# com menos arquivos ao mesmo tempo (os arquivos gigantes pedem 60 GB ou mais cada um).
+# com menos fios (LEAN_NUM_THREADS: 2, depois 1), para o módulo que passa de 128 GiB (veja o README).
 # Uso: setsid nohup bash retomar-linux.sh > retomar.log 2>&1 < /dev/null &
 set -uo pipefail
 TRAB="${TRABALHO:-$HOME/lean-g}"

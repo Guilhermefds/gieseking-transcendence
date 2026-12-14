@@ -1,0 +1,27 @@
+# memoria.txt: readings of the resident memory (RSS) of the Lean process that compiled
+# OAI/NumberTheory/Transcendence/Deep/Absolute/PPOmegaAction.lean in the build of 13 December 2026
+# (build.log: "retomada 13/12 17:52 com 2 ao mesmo tempo", then "Built ... PPOmegaAction (5183s)").
+# Machine: Google Cloud n2-highmem-32 (32 vCPU, 256 GiB), LEAN_NUM_THREADS=2; no other module was compiling.
+#
+# Each line is one reading, taken over ssh at an irregular moment, with
+#     ps -eo rss,etimes,args --sort=-rss
+# rss_gib is rss (in KiB) / 1048576, with one decimal, as printed at the time; 1 GiB = 2^30 bytes.
+# elapsed_s is the elapsed time of the process (etimes). In every reading, time_utc - elapsed_s is 17:53:19 UTC
+# (to within one second), so the ten readings are of the same process; with the 5183 s of build.log, it ended
+# at about 19:19:42 UTC. The reading of 18:05:36 did not print the file name; its start time is the same.
+# The readings are sparse: the true peaks may be higher than the highest readings (147.7 and 141.2 GiB).
+# This is not a live log: the readings were printed on screen during the build, and were copied here on
+# 14 December 2026 from the record of the Claude Code session that took them. time_utc is when each reading
+# was received.
+#
+# time_utc  elapsed_s  rss_gib
+17:55:42        143     12.0
+17:59:29        370     32.9
+18:01:34        495     44.7
+18:05:36        738     66.0
+18:21:43       1704    147.7
+18:31:41       2302      9.9
+18:40:42       2843     49.5
+18:59:21       3962    111.0
+19:09:24       4565    140.0
+19:12:13       4734    141.2
