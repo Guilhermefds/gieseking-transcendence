@@ -2,6 +2,8 @@
 
 Guilherme Ferreira da Silva, plano de inflexão (independent), 13 December 2026.
 
+The note that accompanies this repository, *The transcendence of Gieseking's constant in OpenAI's Lean library: a formal corollary and an extraction*, is on Zenodo (14 December 2026): [doi:10.5281/zenodo.25165688](https://doi.org/10.5281/zenodo.25165688).
+
 ## Status: not an established theorem
 
 This repository does **not** claim that the transcendence of Gieseking's constant is proved in the usual mathematical sense. It contains a machine-checked Lean 4 derivation of that statement from a theorem in OpenAI's Lean library. That theorem has a formal proof that compiles. But no human-readable proof of it has been published, and, to our knowledge, no mathematician outside OpenAI has checked it. What follows is **strong evidence** that Gieseking's constant is transcendental. It is not a result accepted by the mathematical community.
@@ -48,7 +50,7 @@ Catalan's constant is OpenAI's case, not ours. Their library already names it (`
 
 ## The Comparator challenge (`comparator/`)
 
-`comparator/Challenge.lean` imports only Mathlib. It states the three theorems with `sorry` and copies verbatim the definitions they use. `comparator/Solution.lean` imports our files, and `comparator/comparator.json` lists the three theorems and the permitted axioms (`propext`, `Quot.sound`, `Classical.choice`). The [Comparator](https://github.com/leanprover/comparator) checks that the proved theorems have exactly these statements, and replays in the kernel the declarations they depend on. Our first run started on 13 December 2026, on one core, with the standalone comparator for Lean v4.34.1. It had not finished after about 19 hours, when the machine was stopped. The run is being repeated, and its result will be added here.
+`comparator/Challenge.lean` imports only Mathlib. It states the three theorems with `sorry` and copies verbatim the definitions they use. `comparator/Solution.lean` imports our files, and `comparator/comparator.json` lists the three theorems and the permitted axioms (`propext`, `Quot.sound`, `Classical.choice`). The [Comparator](https://github.com/leanprover/comparator) checks that the proved theorems have exactly these statements, and replays in the kernel the declarations they depend on. Our first run started on 13 December 2026, on one core, with the standalone comparator for Lean v4.34.1. It had not finished after about 19 hours, when the machine was stopped. The run will be repeated, and its result will be added here.
 
 ## Contents
 
@@ -83,10 +85,14 @@ nohup bash retomar-linux.sh > retomar.log 2>&1 &
 
 The log goes to `~/lean-g/build.log`. It contains the output of `#print axioms` for the three theorems, followed by a line `saida=0` (the exit code) and the end time; if the build is resumed, each pass that ends adds its own `saida=` line.
 
+## How to cite
+
+Guilherme Ferreira da Silva, *The transcendence of Gieseking's constant in OpenAI's Lean library: a formal corollary and an extraction*, preprint, version 1, Zenodo, 2026, [doi:10.5281/zenodo.25165688](https://doi.org/10.5281/zenodo.25165688). Besides the note, the Zenodo record holds a package, `g-transcendente-v1.zip`. Each Lean file, script, data file and log in it that has a file of the same name here is identical to that file.
+
 ## Licences
 
 Our code is under the MIT licence (`LICENSE`). `lean/OAIG/Montagem.lean` contains code from OpenAI's library, under its Apache License 2.0 (`LICENSE-OpenAI`). Every other module of OpenAI's library is downloaded by the scripts from github.com/openai/math at the pinned commit.
 
 ## Use of AI tools
 
-The goal, the transcendence of Gieseking's constant, is the author's. AI agents (Claude Opus 5.5, Anthropic, used through Claude Code) worked under the author's direction. They noticed that OpenAI's theorem contains the case of Gieseking's constant. They wrote the corollaries, the Lean proofs and the extraction and build scripts, and they ran the build. The general theorem and its formal proof are OpenAI's. No human specialist has checked this work yet.
+The goal, the transcendence of Gieseking's constant, is the author's. AI agents (Claude Opus 5.5, Anthropic, used through Claude Code) worked under the author's direction. They noticed that OpenAI's theorem contains the case of Gieseking's constant. They wrote the corollaries, the Lean proofs and the extraction and build scripts, and they ran the build. They also wrote the first drafts of this README and of the note; the note's section "Use of AI tools" gives the full account. The general theorem and its formal proof are OpenAI's. No human specialist has checked this work yet.
